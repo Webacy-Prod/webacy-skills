@@ -76,16 +76,25 @@ flow above.
 <!-- Auto-generated from docs.webacy.com/openapi.json. Do not edit by hand. -->
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | `/addresses/{address}` | Threat Considerations for an Address |
-| GET | `/addresses/{address}/approvals` | Approvals with threat risks |
-| GET | `/addresses/{address}/poisoning` | Detect address poisoning for a specific wallet address |
-| GET | `/addresses/sanctioned/{walletAddress}` | Check if Wallet Address is Sanctioned |
-| GET | `/contracts/{contractAddress}` | Get a real-time analysis for a given contract address |
-| GET | `/contracts/{contractAddress}/code-analysis` | Get only the source-code findings for a contract |
-| GET | `/quick-profile/{walletAddress}` | Understand the Risk Profile / Risk Exposure of an Address |
+| GET | `/rwa` | List pegged tokens with depeg risk data and aggregates |
+| GET | `/rwa/{address}` | Get detailed depeg risk data for a specific pegged token |
+| GET | `/rwa/hci` | List Holder Concentration Index |
+| GET | `/rwa/hci/history` | Holder Concentration Index history for one token |
+| GET | `/rwa/supply` | List pegged-token supply flows (mint/burn velocity) |
+| GET | `/rwa/supply/{symbol}` | Get supply-flow detail for a single token by symbol |
+| GET | `/rwa/supply/history` | Daily mint history for one token deployment |
+| GET | `/tokens/pools/trending` | Get Trending Pools with Risk Analysis |
+| GET | `/tokens/trending` | Get Trending Cryptocurrencies with Risk Analysis |
 | GET | `/trading-lite/{address}` | Get simplified token analysis with security indicators |
 | GET | `/transactions/{txHash}` | Risk Details for a Transaction |
-| POST | `/url` | Project URL Risk Analysis |
+| GET | `/v3/rwa/{address}` | Get v3 RWA / stablecoin risk detail (Webacy-native) |
+| GET | `/v3/rwa/grades` | List v3 RWA / stablecoin grades |
+| GET | `/v3/stablecoins` | List stablecoins with depeg data and the v3 composite grade |
+| GET | `/v3/stablecoins/{address}` | Get v3 stablecoin risk detail (Webacy-native) |
+| GET | `/v3/stablecoins/grades` | List v3 stablecoin grades |
+| GET | `/v3/vaults/{address}` | Get v3 vault risk detail (Webacy-native) |
+| GET | `/vaults` | List ERC-4626 Vaults with Risk Scores |
+| GET | `/vaults/{address}` | Get Vault Risk Detail |
 <!-- ENDPOINTS:END -->
 
 ### Spec-declared, not yet live
@@ -100,29 +109,25 @@ answer (network hiccup, unexpected status) — don't read anything into it eithe
 <!-- Auto-generated from docs.webacy.com/openapi.json. Do not edit by hand. -->
 | Method | Path | Status | Description |
 | --- | --- | --- | --- |
-| GET | `/contracts/{contractAddress}/source-code` | unverified (probe failed or returned an unexpected status) | Get verified source code for a contract |
-| GET | `/holder-analysis/{address}` | 401 - gateway pending | Get detailed early holder analysis for a token |
-| GET | `/rwa` | 401 - gateway pending | List pegged tokens with depeg risk data and aggregates |
-| GET | `/rwa/{address}` | 401 - gateway pending | Get detailed depeg risk data for a specific pegged token |
-| GET | `/rwa/hci` | 401 - gateway pending | List Holder Concentration Index |
-| GET | `/rwa/supply` | 401 - gateway pending | List pegged-token supply flows (mint/burn velocity) |
-| GET | `/rwa/supply/{symbol}` | 401 - gateway pending | Get supply-flow detail for a single token by symbol |
-| POST | `/scan/{fromAddress}/eip712` | 403 - not available via x402 | Scan EIP-712 Signed Message for Security Risks |
-| POST | `/scan/{fromAddress}/transactions` | 403 - not available via x402 | Scan Raw EVM Transaction for Security Risks |
-| GET | `/tokens/{tokenAddress}` | 401 - gateway pending | Get Token Economic History |
-| GET | `/tokens/{tokenAddress}/pools` | 401 - gateway pending | Get Token Pools with Risk Assessment |
-| GET | `/tokens/pools/{poolAddress}` | 401 - gateway pending | Get Pool OHLCV Data with Risk Assessment |
-| GET | `/tokens/pools/trending` | 401 - gateway pending | Get Trending Pools with Risk Analysis |
-| GET | `/tokens/trending` | 401 - gateway pending | Get Trending Cryptocurrencies with Risk Analysis |
-| GET | `/v3/rwa/{address}` | 401 - gateway pending | Get v3 RWA / stablecoin risk detail (Webacy-native) |
-| POST | `/v3/rwa/batch/structural-health` | 401 - gateway pending | Batch structural-health for N RWA / stablecoin tokens |
-| GET | `/v3/rwa/grades` | 401 - gateway pending | List v3 RWA / stablecoin grades |
-| GET | `/v3/vaults/{address}` | 401 - gateway pending | Get v3 vault risk detail (Webacy-native) |
-| POST | `/v3/vaults/batch/grades` | 401 - gateway pending | Batch v3 vault composite grades |
-| GET | `/vaults` | 401 - gateway pending | List ERC-4626 Vaults with Risk Scores |
-| GET | `/vaults/{address}` | 401 - gateway pending | Get Vault Risk Detail |
-| GET | `/vaults/{address}/share-price-history` | 401 - gateway pending | Get Vault Share Price History |
-| GET | `/vaults/{address}/tvl-history` | 401 - gateway pending | Get Vault TVL History |
+| GET | `/addresses/{address}` | unverified (probe failed or returned an unexpected status) | Threat Considerations for an Address |
+| GET | `/addresses/{address}/approvals` | unverified (probe failed or returned an unexpected status) | Approvals with threat risks |
+| GET | `/addresses/{address}/poisoning` | unverified (probe failed or returned an unexpected status) | Detect address poisoning for a specific wallet address |
+| GET | `/addresses/sanctioned/{walletAddress}` | unverified (probe failed or returned an unexpected status) | Check if Wallet Address is Sanctioned |
+| GET | `/contracts/{contractAddress}` | unverified (probe failed or returned an unexpected status) | Get a real-time analysis for a given contract address |
+| GET | `/contracts/{contractAddress}/code-analysis` | unverified (probe failed or returned an unexpected status) | Get only the source-code findings for a contract |
+| GET | `/holder-analysis/{address}` | unverified (probe failed or returned an unexpected status) | Get detailed early holder analysis for a token |
+| GET | `/quick-profile/{walletAddress}` | unverified (probe failed or returned an unexpected status) | Understand the Risk Profile / Risk Exposure of an Address |
+| POST | `/scan/{fromAddress}/eip712` | unverified (probe failed or returned an unexpected status) | Scan EIP-712 Signed Message for Security Risks |
+| POST | `/scan/{fromAddress}/transactions` | unverified (probe failed or returned an unexpected status) | Scan a Raw EVM or Solana Transaction for Security Risks |
+| GET | `/source-code/{contractAddress}` | unverified (probe failed or returned an unexpected status) | Get verified source code for a contract |
+| GET | `/tokens/{tokenAddress}` | unverified (probe failed or returned an unexpected status) | Get Token Economic History |
+| GET | `/tokens/{tokenAddress}/pools` | unverified (probe failed or returned an unexpected status) | Get Token Pools with Risk Assessment |
+| GET | `/tokens/pools/{poolAddress}` | unverified (probe failed or returned an unexpected status) | Get Pool OHLCV Data with Risk Assessment |
+| POST | `/url` | unverified (probe failed or returned an unexpected status) | Project URL Risk Analysis |
+| POST | `/v3/rwa/batch/structural-health` | unverified (probe failed or returned an unexpected status) | Batch structural-health for N RWA / stablecoin tokens |
+| POST | `/v3/vaults/batch/grades` | unverified (probe failed or returned an unexpected status) | Batch v3 vault composite grades |
+| GET | `/vaults/{address}/share-price-history` | unverified (probe failed or returned an unexpected status) | Get Vault Share Price History |
+| GET | `/vaults/{address}/tvl-history` | unverified (probe failed or returned an unexpected status) | Get Vault TVL History |
 <!-- PENDING_ENDPOINTS:END -->
 
 ## Reading results
