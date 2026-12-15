@@ -10,7 +10,8 @@ This repo ships two skills, favoring no particular agent or UI:
 2. **`webacy-x402`** — call Webacy's REST API (`https://api.webacy.com`) pay-per-
    request via x402, in USDC on Base, with no API key.
 
-It also builds a **ChatGPT plugin** ZIP (see [ChatGPT plugin](#chatgpt-plugin)).
+It also builds a **ChatGPT plugin** ZIP (see [ChatGPT plugin](#chatgpt-plugin)) and a
+**Claude plugin** (see [Claude plugin](#claude-plugin)).
 
 ## Layout
 
@@ -31,6 +32,12 @@ It also builds a **ChatGPT plugin** ZIP (see [ChatGPT plugin](#chatgpt-plugin)).
   (listing, review cases), `mcp.json` (server + OAuth), `connect.md`, `assets/`.
 - `scripts/build-chatgpt-plugin.mjs` — validates and zips the ChatGPT plugin into
   `dist/` (git-ignored).
+- `src/claude-plugin/` — hand-edited sources for the Claude plugin: `plugin.json`,
+  `mcp.json`, `README.md`, `connect.md`, and one `skills/*.md` per skill.
+- `plugins/webacy/` — the Claude plugin, **generated** and committed; do not edit by hand.
+- `scripts/build-claude-plugin.mjs` — validates the Claude plugin, writes
+  `plugins/webacy/`, and zips it into `dist/`.
+- `scripts/plugin-package.mjs` — ZIP and parsing helpers shared by both plugin builds.
 - `schemas/agent-plugins/1.0.0/` — vendored copies of the public Agent Plugins
   schemas the plugin manifests declare; the build validates against them offline.
 
@@ -52,6 +59,7 @@ npm install
 WEBACY_API_KEY=your_key npm run build   # webacy (MCP) skill + AGENTS.md
 npm run build:x402                      # webacy-x402 skill, no key needed
 npm run build:chatgpt-plugin            # ChatGPT plugin ZIP, no key needed
+npm run build:claude-plugin             # Claude plugin folder + ZIP, no key needed
 ```
 
 ## ChatGPT plugin
@@ -123,6 +131,41 @@ Done by a person in the OpenAI dashboard
    and reviewer test credentials (a Webacy account without MFA).
 5. Submit for review. After approval, choose when to publish. The MCP URL can't
    change after publication.
+
+## Claude plugin
+
+A read-only [plugin for Claude](https://claude.com/docs/plugins/build) (claude.ai, Cowork
+and Claude Code) with three skills and Webacy's hosted MCP server. Users sign in with
+OAuth; the package holds no API key or other secret. It leaves out the `webacy-x402`
+skill and anything about payments.
+
+```
+plugins/webacy/
+  .claude-plugin/plugin.json   # identity and directory listing links
+  .mcp.json                    # the Webacy MCP server URL
+  skills/<name>/SKILL.md       # check-address-risk, check-token-risk, check-stablecoin-vault-risk
+  assets/logo.png
+  README.md                    # shown as the directory listing
+  LICENSE
+```
+
+```bash
+npm run build:claude-plugin             # writes plugins/webacy/ and dist/webacy-claude-plugin.zip
+npm run build:claude-plugin -- --check  # fails if plugins/webacy/ is out of date (CI runs this)
+claude plugin validate plugins/webacy --strict
+claude --plugin-dir plugins/webacy      # try it in Claude Code
+```
+
+The folder is committed because Anthropic's directory reads plugins from a public
+repository. To change it, edit `src/claude-plugin/` (or the shared sections of
+`src/guide.md`), raise `version` in `src/claude-plugin/plugin.json`, rebuild, and commit
+the result. The build checks Anthropic's
+[pre-submission rules](https://claude.com/docs/plugins/pre-submission-checklist), and that
+the skills name only tools in the synced list and cover all of them.
+
+To try the ZIP on claude.ai, use **Customize > Plugins > Add > Upload plugin**. To submit
+to the directory, use the [developer portal](https://claude.ai/directory/manage) with
+`plugins/webacy` as the plugin path.
 
 ## Links
 

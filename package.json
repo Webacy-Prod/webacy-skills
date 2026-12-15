@@ -10,7 +10,8 @@
     "build": "node scripts/build.mjs",
     "build:x402": "node scripts/build-x402.mjs",
     "test": "node --test",
-    "build:chatgpt-plugin": "node scripts/build-chatgpt-plugin.mjs"
+    "build:chatgpt-plugin": "node scripts/build-chatgpt-plugin.mjs",
+    "build:claude-plugin": "node scripts/build-claude-plugin.mjs"
   },
   "devDependencies": {
     "ajv": "^8.20.0"

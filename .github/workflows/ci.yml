@@ -1,7 +1,8 @@
 name: CI
 
-# Runs the tests and builds (and validates) the ChatGPT plugin ZIP on every PR.
-# No secrets: the plugin build reads only committed files.
+# Runs the tests, builds (and validates) the ChatGPT and Claude plugin ZIPs, and
+# checks that the committed Claude plugin folder matches its sources, on every PR.
+# No secrets: the plugin builds read only committed files.
 
 on:
   pull_request:
@@ -30,4 +31,13 @@ jobs:
         with:
           name: webacy-chatgpt-plugin
           path: dist/webacy-chatgpt-plugin.zip
+          if-no-files-found: error
+      - name: Check that plugins/webacy matches its sources
+        run: npm run build:claude-plugin -- --check
+      - name: Build and validate the Claude plugin
+        run: npm run build:claude-plugin
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: webacy-claude-plugin
+          path: dist/webacy-claude-plugin.zip
           if-no-files-found: error
