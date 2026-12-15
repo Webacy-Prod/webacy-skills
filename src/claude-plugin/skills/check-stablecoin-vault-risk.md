@@ -18,9 +18,10 @@ Pick the tool by what the user asks:
 | One ERC-4626 vault | `get_vault_risk` |
 | To find, list or rank vaults | `list_vaults` |
 
-1. If the user gives a symbol or name and no address, look it up with the matching
-   list tool (`q`), then call the detail tool with the address and chain it returns.
-   If several entries match, ask which one.
+1. For one token or vault given by symbol or name, look it up with the matching list
+   tool (`q`), then call the detail tool with the address and chain it returns. If
+   several entries match, ask which one. To list, rank or compare, keep all the matches
+   and apply the user's filters.
 2. For the safest vaults, use `list_vaults` with `sort` set to `safest`. Pass amounts
    as plain numbers: a minimum TVL of USD 5,000 is `min_tvl: 5000`.
 3. For a pegged token, report the letter grade, the depeg score and tier, the current
