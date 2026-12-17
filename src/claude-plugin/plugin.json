@@ -1,0 +1,30 @@
+{
+  "name": "webacy",
+  "displayName": "Webacy",
+  "version": "1.0.0",
+  "description": "Crypto risk data from Webacy, read-only: wallet and address risk, sanctions and fund-flow exposure, token and smart-contract risk, token holder (sniper/bundler) analysis, stablecoin and RWA depeg risk, and ERC-4626 vault risk across 14+ chains.",
+  "author": {
+    "name": "Webacy",
+    "email": "support@webacy.com",
+    "url": "https://www.webacy.com"
+  },
+  "homepage": "https://www.webacy.com",
+  "repository": "https://github.com/Webacy-Prod/webacy-skills",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "blockchain",
+    "crypto",
+    "risk",
+    "wallet",
+    "token",
+    "sanctions",
+    "stablecoin",
+    "defi"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://docs.webacy.com/integrations/mcp-server",
+  "supportUrl": "https://developers.webacy.com/contact",
+  "privacyPolicyUrl": "https://www.webacy.com/privacy-policy",
+  "termsOfServiceUrl": "https://developers.webacy.com/terms-of-use"
+}
