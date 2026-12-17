@@ -27,7 +27,7 @@ jobs:
       - run: npm test
       - name: Build and validate the ChatGPT plugin
         run: npm run build:chatgpt-plugin
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: webacy-chatgpt-plugin
           path: dist/webacy-chatgpt-plugin.zip
@@ -36,7 +36,7 @@ jobs:
         run: npm run build:claude-plugin -- --check
       - name: Build and validate the Claude plugin
         run: npm run build:claude-plugin
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: webacy-claude-plugin
           path: dist/webacy-claude-plugin.zip
