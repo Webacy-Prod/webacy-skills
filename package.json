@@ -14,6 +14,6 @@
     "build:claude-plugin": "node scripts/build-claude-plugin.mjs"
   },
   "devDependencies": {
-    "ajv": "^8.20.0"
+    "ajv": "^8.21.0"
   }
 }
